@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B4 Pharm Exam 2 — Practice Tests</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface2: #f0ede8;
+    --border: #e2ddd6;
+    --border2: #c8c3ba;
+    --text: #1a1814;
+    --text2: #5a564f;
+    --text3: #8c8880;
+    --teal: #0f8a68;
+    --teal-light: #e0f5ee;
+    --teal-mid: #1aad83;
+    --red: #c0392b;
+    --red-light: #fdf0ef;
+    --amber: #b85e0a;
+    --amber-light: #fdf3e8;
+    --blue: #1a5fa8;
+    --blue-light: #eaf2fc;
+    --accent: #5b4ccc;
+    --accent-light: #eeedfb;
+  }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  header h1 {
+    font-size: 1.1rem;
+    font-weight: normal;
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+  header span {
+    font-size: 0.8rem;
+    color: var(--text3);
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+  }
+
+  /* HOME SCREEN */
+  .home-title {
+    font-size: 2rem;
+    font-weight: normal;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  .home-sub {
+    color: var(--text2);
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+    font-family: 'Arial', sans-serif;
+  }
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .test-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+  }
+  .test-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 12px rgba(91,76,204,0.08);
+  }
+  .test-card.done {
+    border-color: var(--teal);
+    background: var(--teal-light);
+  }
+  .test-num {
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .test-name {
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .test-meta {
+    font-size: 0.8rem;
+    color: var(--text2);
+    font-family: 'Arial', sans-serif;
+  }
+  .test-score-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 2px 8px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-family: 'Arial', sans-serif;
+  }
+
+  /* QUIZ SCREEN */
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .quiz-title {
+    font-size: 0.85rem;
+    color: var(--text3);
+    font-family: 'Arial', sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .quiz-counter {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: var(--text2);
+  }
+
+  .progress-track {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 2rem;
+  }
+  .progress-bar {
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .q-category {
+    font-family: 'Arial', sans-serif;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    font-weight: bold;
+  }
+  .q-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    background: var(--surface);
+    transition: all 0.15s;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.92rem;
+    color: var(--text);
+    text-align: left;
+    line-height: 1.4;
+  }
+  .opt:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+  .opt:disabled { cursor: default; }
+  .opt-letter {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-family: 'Courier New', monospace;
+    color: var(--text3);
+    font-weight: bold;
+    transition: all 0.15s;
+    margin-top: 1px;
+  }
+  .opt.correct {
+    background: var(--teal-light);
+    border-color: var(--teal);
+    color: #0a5c44;
+  }
+  .opt.correct .opt-letter {
+    background: var(--teal);
+    color: #fff;
+  }
+  .opt.wrong {
+    background: var(--red-light);
+    border-color: var(--red);
+    color: var(--red);
+  }
+  .opt.wrong .opt-letter {
+    background: var(--red);
+    color: #fff;
+  }
+  .opt.reveal-correct {
+    background: var(--teal-light);
+    border-color: var(--teal);
+    color: #0a5c44;
+  }
+  .opt.reveal-correct .opt-letter {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  /* FEEDBACK BOX */
+  .feedback {
+    margin-top: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 8px;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    display: none;
+    border-left: 3px solid;
+  }
+  .feedback.correct-fb {
+    background: var(--teal-light);
+    border-color: var(--teal);
+    color: #0a5c44;
+  }
+  .feedback.wrong-fb {
+    background: var(--red-light);
+    border-color: var(--red);
+    color: #7a1f17;
+  }
+  .feedback strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* NAV */
+  .nav-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+  }
+  .btn {
+    padding: 0.6rem 1.4rem;
+    border-radius: 6px;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid var(--border2);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .btn:hover { background: var(--surface2); }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #4a3bb0; border-color: #4a3bb0; }
+  .btn-ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--text3);
+    font-size: 0.85rem;
+  }
+  .btn-ghost:hover { color: var(--text); background: var(--surface2); }
+
+  /* SCORE SCREEN */
+  .score-wrap {
+    text-align: center;
+    padding: 2rem 0;
+  }
+  .score-pct {
+    font-size: 5rem;
+    font-weight: normal;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .score-pct.pass { color: var(--teal); }
+  .score-pct.fail { color: var(--red); }
+  .score-msg {
+    font-size: 1.1rem;
+    color: var(--text2);
+    font-family: 'Arial', sans-serif;
+    margin-bottom: 2rem;
+  }
+  .score-stats {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.4rem;
+    min-width: 100px;
+  }
+  .stat-n {
+    font-size: 1.8rem;
+    font-weight: normal;
+    color: var(--text);
+  }
+  .stat-l {
+    font-size: 0.78rem;
+    color: var(--text3);
+    font-family: 'Arial', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .missed-section {
+    text-align: left;
+    margin-top: 2rem;
+  }
+  .missed-title {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text3);
+    font-family: 'Arial', sans-serif;
+    margin-bottom: 1rem;
+    font-weight: bold;
+  }
+  .missed-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+  .missed-q {
+    font-size: 0.92rem;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+  }
+  .missed-ans {
+    font-size: 0.83rem;
+    font-family: 'Arial', sans-serif;
+    color: #0a5c44;
+    background: var(--teal-light);
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+  .missed-exp {
+    font-size: 0.83rem;
+    font-family: 'Arial', sans-serif;
+    color: var(--text2);
+    margin-top: 4px;
+    line-height: 1.55;
+  }
+
+  .score-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.5rem 0;
+  }
+
+  @media (max-width: 520px) {
+    .container { padding: 1.5rem 1rem; }
+    .home-title { font-size: 1.5rem; }
+    .score-pct { font-size: 3.5rem; }
+    header { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>B4 Pharm Exam 2</h1>
+  <span>Practice Test Bank</span>
+</header>
+
+<div class="container" id="app"></div>
+
+<script>
+// ─────────────────────────────────────────────
+// QUESTION BANK
+// ─────────────────────────────────────────────
+const QB = [
+  // ANTICOAGULANTS
+  {cat:"Anticoagulants",q:"Which anticoagulant requires monitoring of aPTT AND platelet count?",opts:["Enoxaparin","Unfractionated heparin (UFH)","Fondaparinux","Rivaroxaban"],ans:1,exp:"UFH requires monitoring of aPTT and platelet count due to risk of HIT. LMWHs and Fondaparinux generally do not require routine monitoring."},
+  {cat:"Anticoagulants",q:"What is the reversal agent for heparin overdose?",opts:["Vitamin K","Idarucizumab","Protamine sulfate","Andexanet-alpha"],ans:2,exp:"Protamine sulfate reverses heparin. Vitamin K reverses warfarin. Idarucizumab reverses dabigatran. Andexanet-alpha reverses Factor Xa inhibitors (rivaroxaban, apixaban)."},
+  {cat:"Anticoagulants",q:"A patient develops HIT on heparin. Which anticoagulant should be initiated?",opts:["Enoxaparin","Warfarin","Argatroban","Fondaparinux (as the only option)"],ans:2,exp:"Argatroban is a direct thrombin inhibitor used to treat HIT/HITT. Fondaparinux also has no cross-reactivity with HIT antibodies. All heparin products (including LMWH) must be stopped."},
+  {cat:"Anticoagulants",q:"Fondaparinux selectively inactivates which clotting factor ONLY?",opts:["Thrombin (IIa)","Factor IXa","Factor Xa","Factor XIa"],ans:2,exp:"Fondaparinux binds antithrombin and selectively inactivates Factor Xa only — it has NO action on thrombin. This differs from UFH (which inactivates Xa and IIa) and LMWHs."},
+  {cat:"Anticoagulants",q:"Warfarin inhibits which enzyme, reducing activity of factors II, VII, IX, and X?",opts:["Factor Xa directly","Thrombin directly","Vitamin K epoxide reductase","Antithrombin III"],ans:2,exp:"Warfarin inhibits vitamin K epoxide reductase, which prevents reactivation of vitamin K. Without sufficient vitamin K, clotting factors II, VII, IX, and X have decreased function."},
+  {cat:"Anticoagulants",q:"The FAB4 mnemonic lists drugs that potentiate warfarin. Which is NOT part of FAB4?",opts:["Fluconazole","Amiodarone","Atorvastatin","Metronidazole"],ans:2,exp:"FAB4 = Fluconazole, Amiodarone, Bactrim (sulfamethoxazole/trimethoprim), and Metronidazole — all potentiate warfarin and increase bleeding risk. Atorvastatin is not part of this mnemonic."},
+  {cat:"Anticoagulants",q:"Which DOAC is reversed by Idarucizumab?",opts:["Rivaroxaban","Apixaban","Dabigatran","Edoxaban"],ans:2,exp:"Idarucizumab (Praxbind) specifically reverses dabigatran, a direct thrombin inhibitor. Andexanet-alpha reverses Factor Xa inhibitors (rivaroxaban, apixaban, edoxaban)."},
+  {cat:"Anticoagulants",q:"Which anticoagulant has NO antidote but has no cross-reactivity in HIT?",opts:["Argatroban","Fondaparinux","Dabigatran","Desirudin"],ans:1,exp:"Fondaparinux has no antidote (con) but has no cross-reactivity in HIT (pro), making it useful in stable, non-critically ill HIT patients. Argatroban is IV and does have a reversal strategy."},
+  {cat:"Anticoagulants",q:"LMWHs (enoxaparin, dalteparin) compared to UFH: which statement is TRUE?",opts:["Require routine aPTT monitoring","Cause MORE thrombocytopenia","Have LESS action on thrombin, so less HIT risk","Cannot be used for DVT treatment"],ans:2,exp:"LMWHs have lesser inactivation of thrombin compared to UFH, which is why HIT/thrombocytopenia occurs less commonly. They generally do not require routine monitoring (except in renal insufficiency)."},
+  {cat:"Anticoagulants",q:"Warfarin is PREFERRED over DOACs in which specific scenario?",opts:["VTE without cancer","Nonvalvular A-fib","Mechanical heart valve + concurrent VTE","DVT prophylaxis post-hip replacement"],ans:2,exp:"Warfarin is preferred for mechanical heart valves + VTE, antiphospholipid syndrome (triple positive), and ESRD/dialysis + VTE. DOACs are preferred for most other VTE and nonvalvular A-fib."},
+  {cat:"Anticoagulants",q:"Which BBW applies to both Fondaparinux and Rivaroxaban?",opts:["Hepatic failure","Fetal toxicity in pregnancy","Epidural/spinal hematoma with possible paralysis","Red Man Syndrome"],ans:2,exp:"Both Fondaparinux and Rivaroxaban carry a BBW for epidural or spinal hematoma with possible paralysis when used in patients receiving neuraxial anesthesia or spinal puncture."},
+  {cat:"Anticoagulants",q:"Edoxaban carries a BBW: do NOT use in A-fib patients with CrCl greater than:",opts:["30 mL/min","60 mL/min","95 mL/min","120 mL/min"],ans:2,exp:"Edoxaban carries a BBW: do not use in A-fib patients with CrCl >95 mL/min due to increased risk of ischemic stroke. Paradoxically, high renal clearance reduces edoxaban levels too much."},
+
+  // ANTIPLATELETS
+  {cat:"Antiplatelets",q:"Aspirin irreversibly inhibits platelet aggregation by acetylating which enzyme?",opts:["P2Y12 receptor","COX (cyclooxygenase)","GP IIb/IIIa receptor","PDE-3"],ans:1,exp:"Aspirin irreversibly acetylates COX, preventing thromboxane A2 synthesis. This platelet effect lasts 7–10 days (the platelet lifespan), overcome only by generation of new platelets."},
+  {cat:"Antiplatelets",q:"Clopidogrel efficacy is reduced in poor metabolizers of which enzyme?",opts:["CYP2D6","CYP2C19","CYP3A4","CYP1A2"],ans:1,exp:"Clopidogrel is a prodrug requiring CYP2C19 for activation. Poor CYP2C19 metabolizers (and those taking Omeprazole, which inhibits CYP2C19) get reduced platelet inhibition."},
+  {cat:"Antiplatelets",q:"Which P2Y12 inhibitor is REVERSIBLE in its binding?",opts:["Clopidogrel","Prasugrel","Ticagrelor","Ticlopidine"],ans:2,exp:"Ticagrelor reversibly inhibits the P2Y12 ADP receptor. Clopidogrel, prasugrel, and ticlopidine all cause irreversible inhibition."},
+  {cat:"Antiplatelets",q:"Prasugrel's BBW includes significant bleeding and which age-related caution?",opts:["Age >65 years","Age >70 years","Age >75 years","Age >80 years"],ans:2,exp:"Prasugrel's BBW specifically calls out age >75 years as a risk factor for significant or fatal bleeding. It also should be discontinued at least 7 days before surgery."},
+  {cat:"Antiplatelets",q:"Which GP IIb/IIIa inhibitor is a monoclonal antibody with IRREVERSIBLE platelet binding?",opts:["Eptifibatide","Tirofiban","Abciximab","Cangrelor"],ans:2,exp:"Abciximab is a monoclonal antibody against GP IIb/IIIa that binds irreversibly (for the platelet's lifetime). Eptifibatide (cyclic peptide) and Tirofiban (non-peptide) are reversible."},
+  {cat:"Antiplatelets",q:"Cilostazol is a PDE inhibitor used for intermittent claudication. Its key CONTRAINDICATION is:",opts:["Atrial fibrillation","Heart failure","Renal impairment","Hypertension"],ans:1,exp:"Cilostazol is contraindicated in heart failure. All PDE inhibitors have the potential to cause harm in HF. It is indicated for intermittent claudication (peripheral artery disease)."},
+  {cat:"Antiplatelets",q:"Aspirin should NOT be used in pediatric patients due to risk of:",opts:["Hypersensitivity pneumonitis","Stevens-Johnson syndrome","Reye's Syndrome","Thrombotic thrombocytopenic purpura"],ans:2,exp:"Aspirin is NOT for use in pediatric patients due to the potential for Reye's Syndrome — a rare but serious condition causing liver and brain damage, often associated with viral illness + aspirin."},
+  {cat:"Antiplatelets",q:"Cangrelor is used for which specific indication?",opts:["ACS with or without PCI","Thrombosis prophylaxis in PCI only","Ischemic stroke/TIA only","High-risk stable CAD post-MI"],ans:1,exp:"Cangrelor is an ultra-short-acting P2Y12 inhibitor used when oral loading is not possible, specifically for thrombosis prophylaxis during PCI only."},
+  {cat:"Antiplatelets",q:"Ticagrelor carries a BBW: avoid use with aspirin doses greater than:",opts:["50 mg daily","75 mg daily","100 mg daily","325 mg daily"],ans:2,exp:"Ticagrelor's BBW states: avoid use with aspirin >100 mg daily due to decreased efficacy. High-dose aspirin reduces ticagrelor's antiplatelet effectiveness."},
+
+  // THROMBOLYTICS
+  {cat:"Thrombolytics",q:"t-PA derivatives activate plasminogen bound to fibrin. Alteplase is specifically indicated for all EXCEPT:",opts:["Acute ischemic stroke","Massive PE","STEMI when PCI unavailable within 120 min","Unstable angina (UA)"],ans:3,exp:"Fibrinolytics are AVOIDED in UA/NSTEMI due to unfavorable risk-benefit ratio. Alteplase specific indications: ischemic stroke, massive PE, STEMI (when PCI not available within 120 min), blocked central venous catheter."},
+  {cat:"Thrombolytics",q:"A fibrinolytic agent should be administered within how many minutes of hospital arrival in STEMI?",opts:["15 minutes","30 minutes","60 minutes","90 minutes"],ans:1,exp:"Fibrinolytic agents should be given within 30 minutes of hospital arrival when PCI is not available within 120 minutes of First Medical Contact (FMC)."},
+  {cat:"Thrombolytics",q:"Which is an ABSOLUTE contraindication to fibrinolytics?",opts:["Recent antibiotic use","Prior MI more than 1 year ago","Intracranial hemorrhage","Hypokalemia"],ans:2,exp:"Intracranial hemorrhage is an absolute contraindication to fibrinolytics. Others include: intracranial neoplasm/aneurysm, recent head trauma, intraspinal surgery, severe uncontrolled HTN, and subarachnoid hemorrhage."},
+
+  // HEART FAILURE
+  {cat:"Heart Failure",q:"The 'quadruple therapy' 1st-line regimen for HFrEF (all improve survival) consists of:",opts:["ARNi/ACEi/ARB + BB + MRA + SGLT2i","Loop diuretic + BB + digoxin + hydralazine","ACEi + BB + MRA + digoxin","ARNi + loop diuretic + SGLT2i + inotrope"],ans:0,exp:"The 1st-line quadruple therapy = ARNi (or ACEi/ARB) + Beta-blocker + MRA + SGLT2i. All four drug classes reduce mortality. Note: loop diuretics and digoxin do NOT reduce mortality."},
+  {cat:"Heart Failure",q:"Sacubitril/valsartan (Entresto) is an ARNi. What does sacubitril do?",opts:["Blocks AT1 receptors","Inhibits neprilysin → increases natriuretic peptides","Inhibits aldosterone synthesis","Blocks SGLT2"],ans:1,exp:"Sacubitril inhibits neprilysin, an enzyme that breaks down natriuretic peptides. By inhibiting it, natriuretic peptide levels rise, causing vasodilation and natriuresis. Valsartan blocks AT1 receptors."},
+  {cat:"Heart Failure",q:"Before starting sacubitril/valsartan, ACEi must be stopped for how long to avoid angioedema?",opts:["12 hours","24 hours","36 hours","48 hours"],ans:2,exp:"A 36-hour washout from ACEi (or ARB) is required before starting sacubitril/valsartan. ACEis increase bradykinin levels; combining with sacubitril/valsartan risks severe angioedema."},
+  {cat:"Heart Failure",q:"Which MRA causes gynecomastia and decreased libido due to antiandrogenic effects?",opts:["Eplerenone","Spironolactone","Both equally","Neither"],ans:1,exp:"Spironolactone has antiandrogenic effects causing gynecomastia, reduced libido, and weakness. Eplerenone is more selective for mineralocorticoid receptors and avoids these sex hormone-related ADRs."},
+  {cat:"Heart Failure",q:"SGLT2 inhibitors reduce HF hospitalizations primarily through which mechanism?",opts:["Direct negative inotropy","Inhibition of aldosterone synthesis","Osmotic diuresis and natriuresis → reduced preload","Beta-1 receptor blockade"],ans:2,exp:"SGLT2i inhibit SGLT2 in the proximal tubule, reducing glucose and sodium reabsorption. This causes osmotic diuresis and natriuresis, decreasing preload. They are indicated at stage C for reducing hospitalizations and cardiovascular mortality."},
+  {cat:"Heart Failure",q:"Digoxin toxicity classically causes which VISUAL symptom?",opts:["Tunnel vision and scotomas","Yellow-green halos/color changes","Photophobia","Painful eye movements"],ans:1,exp:"Classic digoxin toxicity: GI disturbances (nausea/vomiting), yellow-green vision changes and halos, and dizziness. EKG shows scooped ST-segment depression and prolonged PR interval."},
+  {cat:"Heart Failure",q:"Which electrolyte imbalances INCREASE risk of digoxin toxicity?",opts:["Hyperkalemia, hypomagnesemia, hypocalcemia","Hypokalemia, hypomagnesemia, hypercalcemia","Hyponatremia, hyperkalemia, hypermagnesemia","Hypocalcemia, hyponatremia, hyperkalemia"],ans:1,exp:"Hypokalemia, hypomagnesemia, and hypercalcemia all increase risk of digoxin toxicity. These are common with loop diuretic use — hence the warning about diuretics + digoxin causing hypokalemia and hypomagnesemia."},
+  {cat:"Heart Failure",q:"Ivabradine is indicated in HFrEF. Which heart rate criterion must be MET for its use?",opts:["HR ≥ 60 bpm","HR ≥ 70 bpm in normal sinus rhythm on max beta-blocker","HR ≥ 80 bpm in A-fib","HR < 70 bpm off beta-blockers"],ans:1,exp:"Ivabradine is indicated in HFrEF patients in NSR, on maximum tolerated beta-blockers, with HR ≥70 bpm. Contraindicated if HR <60 bpm, BP <90/50, in Afib, or with strong CYP3A4 inhibitors."},
+  {cat:"Heart Failure",q:"Which of the following should be AVOIDED in heart failure per ACC/AHA guidelines?",opts:["Amlodipine (DHP CCB)","Furosemide","Verapamil/Diltiazem (non-DHP CCBs)","Metoprolol succinate"],ans:2,exp:"Non-DHP CCBs (verapamil, diltiazem) are negative inotropes and AVOIDED in HF. NSAIDs are also avoided (cause sodium/fluid retention, inhibit renal PGs). Nifedipine DHP-CCB is also avoided per ACC/AHA."},
+  {cat:"Heart Failure",q:"Dobutamine (β1 agonist) is used for stage D HFrEF but causes tachyphylaxis. What is the next step?",opts:["Switch to dopamine","Switch to milrinone (PDE-3 inhibitor)","Increase dobutamine dose","Add digoxin"],ans:1,exp:"Dobutamine causes tachyphylaxis (decreased response over time). Switching to milrinone (PDE-3 inhibitor/inodilator) is required. Milrinone increases cAMP via different mechanism."},
+  {cat:"Heart Failure",q:"Hydralazine + Isosorbide dinitrate is specifically indicated in stage C HF for which group?",opts:["All HFrEF patients","African American patients who cannot tolerate ARNi/ACEi/ARBs","Patients with severe renal impairment","Pregnant patients"],ans:1,exp:"Hydralazine + nitrate (ISDN) reduces morbidity and mortality in African American patients with stage C HF, and is used for patients who cannot tolerate ARNi, ACEi, or ARBs. Cannot use with PDE-5 inhibitors."},
+  {cat:"Heart Failure",q:"Loop diuretics (furosemide, bumetanide) inhibit which transporter?",opts:["Na+/Cl- in distal convoluted tubule","Na+/K+/2Cl- (NKCC2) in ascending loop of Henle","Na+/glucose co-transporter 2 in proximal tubule","Na+/K+-ATPase"],ans:1,exp:"Loop diuretics inhibit the NKCC2 cotransporter in the ascending loop of Henle. They are the drug of choice for acute decompensated HF. They provide symptomatic relief but NO mortality benefit."},
+
+  // ANGINA / ACS
+  {cat:"Angina / ACS",q:"First-line maintenance therapy for stable angina is:",opts:["Sublingual nitroglycerin PRN only","Beta-blockers","Calcium channel blockers","Ranolazine"],ans:1,exp:"Beta-blockers are 1st-line for stable angina (reduce myocardial oxygen demand). Sublingual nitroglycerin is PRN for acute episodes. CCBs are alternative if beta-blockers are contraindicated."},
+  {cat:"Angina / ACS",q:"Beta-blockers are specifically AVOIDED in which angina type?",opts:["Stable angina","NSTEMI","Prinzmetal's (variant) angina","All chest pain syndromes"],ans:2,exp:"Beta-blockers are AVOIDED in Prinzmetal's (vasospastic) angina because they can worsen coronary artery spasm. CCBs (amlodipine, nicardipine, felodipine) and nitrates are the treatments of choice."},
+  {cat:"Angina / ACS",q:"The EKG finding during a Prinzmetal's angina episode is:",opts:["ST depression","Transient ST elevation","New LBBB","Pathological Q waves"],ans:1,exp:"Prinzmetal's (variant) angina causes transient ST-segment elevation during pain due to coronary artery spasm — NOT atherosclerosis. This resolves as the spasm resolves."},
+  {cat:"Angina / ACS",q:"Door-to-balloon time for primary PCI in STEMI at a PCI-capable hospital is:",opts:["≤30 minutes","≤60 minutes","≤90 minutes","≤120 minutes"],ans:2,exp:"Primary PCI should be performed within 90 minutes of First Medical Contact (FMC) at a PCI-capable hospital — the 'door-to-balloon' time. This is Scenario A for STEMI with onset ≤12 hours."},
+  {cat:"Angina / ACS",q:"For STEMI, which GP IIb/IIIa inhibitor is used WITH UFH during primary PCI?",opts:["Tirofiban","Eptifibatide","Abciximab","Cangrelor"],ans:2,exp:"Abciximab + UFH is the standard combination for primary PCI in STEMI (within 90-min door-to-balloon time). Eptifibatide or tirofiban are preferred for high-risk NSTEMI."},
+  {cat:"Angina / ACS",q:"Clopidogrel and ticagrelor must be stopped how many days before CABG surgery?",opts:["2 days","3 days","5 days","7 days"],ans:2,exp:"Clopidogrel and ticagrelor should be stopped 5 days before CABG. Prasugrel requires 7 days. For GP IIb/IIIa inhibitors: eptifibatide/tirofiban >2 hours before, abciximab ≥12 hours before CABG."},
+  {cat:"Angina / ACS",q:"Which drug combination is initiated for ALL ACS patients (DAPT)?",opts:["Aspirin + Warfarin indefinitely","Aspirin (continued indefinitely) + ADP P2Y12 inhibitor (clopidogrel or ticagrelor)","Aspirin + Heparin only","Clopidogrel + Fondaparinux only"],ans:1,exp:"DAPT = Aspirin (continued indefinitely) + a P2Y12 ADP receptor inhibitor (clopidogrel or ticagrelor). Aspirin alone or anticoagulant alone is not sufficient for ACS management."},
+  {cat:"Angina / ACS",q:"NSAIDs (except aspirin) and immediate-release DHP CCBs should be AVOIDED in:",opts:["Stable angina only","Acute coronary syndrome (ACS)","Prinzmetal's angina only","Heart block"],ans:1,exp:"NSAIDs (except aspirin) and immediate-release DHP CCBs should be AVOIDED in the acute ACS setting. NSAIDs increase cardiovascular risk; immediate-release CCBs can cause reflex tachycardia."},
+  {cat:"Angina / ACS",q:"In stable angina, the EKG finding during exercise stress testing typically shows:",opts:["ST elevation","ST depression","Q waves","PR prolongation"],ans:1,exp:"Stable angina typically shows ST-segment depression (1-3 mm) during stress testing or exercise, indicating myocardial ischemia. Baseline EKG is often normal or may show signs of prior MI."},
+
+  // ASTHMA / COPD
+  {cat:"Pulmonary/Asthma",q:"First-line rescue therapy for acute asthma is:",opts:["Inhaled corticosteroids (ICS)","SABAs (albuterol/levalbuterol)","LAMAs (tiotropium)","Theophylline"],ans:1,exp:"SABAs (albuterol, levalbuterol) are 1st-line rescue therapy for acute asthma. ICS are maintenance/prevention agents. LAMAs are COPD agents primarily."},
+  {cat:"Pulmonary/Asthma",q:"LABAs should ONLY be used in asthma WITH which co-medication?",opts:["Oral corticosteroids","Inhaled corticosteroids (ICS)","Montelukast","Zileuton"],ans:1,exp:"LABAs must ALWAYS be used WITH ICS in asthma. Using LABAs alone in asthma is CONTRAINDICATED. Never use LABAs as monotherapy in asthma — this is a major safety concern."},
+  {cat:"Pulmonary/Asthma",q:"Montelukast carries a BBW for which serious adverse event?",opts:["Hepatotoxicity","QT prolongation","Serious neuropsychiatric events","Aplastic anemia"],ans:2,exp:"Montelukast (Singulair) has a BBW for serious neuropsychiatric events including suicidality, depression, aggressive behavior, and other behavioral changes. Use with caution!"},
+  {cat:"Pulmonary/Asthma",q:"Tiotropium (LAMA) is primarily used for which condition?",opts:["Acute asthma exacerbation","COPD only","Both asthma and COPD equally","Exercise-induced bronchospasm"],ans:1,exp:"Tiotropium and other LAMAs (glycopyrrolate, aclidinium, umeclidinium) are used primarily for COPD. Ipratropium (SAMA) is used for acute asthma exacerbation AND COPD."},
+  {cat:"Pulmonary/Asthma",q:"The HIGH-YIELD side effect of inhaled corticosteroids (ICS) is:",opts:["Adrenal suppression","Hyperglycemia","Oral thrush (oropharyngeal candidiasis)","Osteoporosis"],ans:2,exp:"The HY side effect of ICS is oral thrush (oropharyngeal candidiasis). Patients should RINSE MOUTH after use to prevent this. ICS are safe with low systemic absorption."},
+  {cat:"Pulmonary/Asthma",q:"Omalizumab (SubQ) for severe allergic asthma works by:",opts:["Blocking IL-5 → reducing eosinophils","Inhibiting IgE from binding to mast cell surface receptors","Inhibiting leukotriene synthesis","Stabilizing mast cells directly"],ans:1,exp:"Omalizumab inhibits IgE from binding to surface receptors on mast cells and basophils, preventing mast cell activation. Used for severe, persistent IgE-mediated allergic asthma not controlled by ICS/LABA."},
+  {cat:"Pulmonary/Asthma",q:"Methylxanthines (theophylline) have a narrow therapeutic index. Goal serum level is:",opts:["1-5 mg/L","5-15 mg/L","15-25 mg/L","25-35 mg/L"],ans:1,exp:"Theophylline goal serum level is 5–15 mg/L (narrow therapeutic index, like digoxin). Toxicity includes seizures, arrhythmias, and GI effects. Inhibits PDE III/IV and adenosine receptors."},
+  {cat:"Pulmonary/Asthma",q:"Roflumilast (PDE-4 inhibitor) is indicated for:",opts:["Mild intermittent asthma","Severe COPD","Acute asthma exacerbation","Exercise-induced bronchospasm"],ans:1,exp:"Roflumilast inhibits PDE-4 → increases cAMP → bronchodilation and decreased inflammation. It is indicated for severe COPD. Contraindicated with moderate-severe liver damage."},
+  {cat:"Pulmonary/Asthma",q:"Alpha-1 Proteinase Inhibitor (Aralast, Prolastin) is used for COPD specifically caused by:",opts:["Smoking-related emphysema","Alpha-1 antitrypsin deficiency (AATD) with clinical signs of emphysema","Chronic bronchitis only","Recurrent pneumonia"],ans:1,exp:"Alpha-1 PI (AAT replacement therapy) corrects the imbalance between neutrophil elastase (which degrades elastin) and Alpha-1 PI (which inhibits it). Used specifically for AATD with emphysema signs."},
+  {cat:"Pulmonary/Asthma",q:"Zileuton is a lipoxygenase inhibitor used for asthma. Its MOA is:",opts:["Blocks leukotriene receptors","Inhibits IgE binding","Inhibits 5-lipoxygenase → ↓ conversion of arachidonic acid to leukotrienes","Stabilizes mast cell membranes"],ans:2,exp:"Zileuton inhibits 5-lipoxygenase, blocking the synthesis of leukotrienes from arachidonic acid. This reduces inflammation, bronchoconstriction, and mucus production. Especially useful in aspirin-exacerbated respiratory disease (AERD)."},
+
+  // ANTIBIOTICS
+  {cat:"Antibiotics",q:"Vancomycin's classic infusion-related adverse drug reaction is:",opts:["Stevens-Johnson syndrome","Anaphylaxis","Red Man Syndrome (flushing, erythema, pruritus)","Tendon rupture"],ans:2,exp:"Red Man Syndrome is the classic ADR of vancomycin — flushing, erythema, and pruritus from histamine release. It is RATE-RELATED (not a true allergy). Vancomycin also causes ototoxicity and nephrotoxicity."},
+  {cat:"Antibiotics",q:"Fluoroquinolones (levofloxacin, ciprofloxacin) work by inhibiting:",opts:["50S ribosomal subunit","30S ribosomal subunit","Topoisomerase II (DNA gyrase) and IV → DNA strand breaks","Peptidoglycan crosslinking"],ans:2,exp:"Fluoroquinolones inhibit bacterial topoisomerase II (DNA gyrase) and topoisomerase IV, causing DNA strand breaks and cell death. They are bactericidal with broad spectrum including Pseudomonas."},
+  {cat:"Antibiotics",q:"Fluoroquinolones carry a BBW for all EXCEPT:",opts:["Tendon rupture","CNS effects","Myasthenia gravis worsening","Nephrotoxicity"],ans:3,exp:"Fluoroquinolone BBW: tendon rupture, CNS effects (seizures, psychosis), and worsening of myasthenia gravis. QT prolongation is also a key ADR. Nephrotoxicity is NOT part of the fluoroquinolone BBW."},
+  {cat:"Antibiotics",q:"Macrolides (azithromycin, clarithromycin) bind which ribosomal subunit?",opts:["30S","50S","40S","60S"],ans:1,exp:"Macrolides bind the 50S ribosomal subunit, inhibiting peptide bond formation. They are generally bacteriostatic (bactericidal at high concentrations). Key ADR: QT prolongation."},
+  {cat:"Antibiotics",q:"Tetracyclines are NOT used in pregnancy or children <8 years due to:",opts:["QT prolongation and ototoxicity","Tooth discoloration and impaired bone development","Hepatotoxicity and nephrotoxicity","Serotonin syndrome"],ans:1,exp:"Tetracyclines chelate calcium and deposit in developing teeth and bone, causing permanent yellow-brown tooth discoloration and impaired bone development in children and fetuses."},
+  {cat:"Antibiotics",q:"Which antibiotic class has the BROADEST spectrum, covering gram-positive, gram-negative (including Pseudomonas), AND anaerobes?",opts:["3rd generation cephalosporins","Aztreonam","Carbapenems","Vancomycin"],ans:2,exp:"Carbapenems (imipenem, meropenem, ertapenem, doripenem) have the broadest spectrum of beta-lactam antibiotics and are highly beta-lactamase resistant. Used for resistant infections, HAP/VAP, and mixed aerobic/anaerobic infections."},
+  {cat:"Antibiotics",q:"Linezolid (an oxazolidinone) carries risk of serotonin syndrome due to its:",opts:["CYP3A4 inhibition","Weak MAO inhibitor activity","P-glycoprotein inhibition","Beta-lactamase inhibition"],ans:1,exp:"Linezolid is a weak MAO inhibitor. When combined with serotonergic drugs, it can cause serotonin syndrome. Other major ADRs: bone marrow suppression (thrombocytopenia) and peripheral neuropathy."},
+  {cat:"Antibiotics",q:"Aztreonam (monobactam) has cross-sensitivity with only one cephalosporin — which one?",opts:["Ceftriaxone","Cefepime","Ceftazidime","Cefuroxime"],ans:2,exp:"Aztreonam is unique in having no allergic cross-sensitivity with other beta-lactams, EXCEPT ceftazidime (they share an identical R1 side chain). Safe to use in penicillin/cephalosporin-allergic patients otherwise."},
+  {cat:"Antibiotics",q:"Aminoglycosides (gentamicin, tobramycin, amikacin) cause which major adverse effects?",opts:["QT prolongation, hepatotoxicity","Nephrotoxicity, ototoxicity, neuromuscular blockade","Red Man Syndrome, thrombocytopenia","Tendon rupture, peripheral neuropathy"],ans:1,exp:"Aminoglycosides cause nephrotoxicity, ototoxicity (hearing loss), and neuromuscular blockade. They are concentration-dependent killers with a long post-antibiotic effect. BBW: teratogenic."},
+  {cat:"Antibiotics",q:"Which antibiotic is used for outpatient CAP (NO risk of drug resistance) as an aminopenicillin?",opts:["Ceftriaxone","Amoxicillin/Ampicillin","Vancomycin","Ciprofloxacin"],ans:1,exp:"Amoxicillin (aminopenicillin) is used for outpatient CAP with no risk of drug resistance. It has broad coverage with enhanced gram-negative coverage compared to natural penicillins. Often given with clavulanate."},
+
+  // TB DRUGS
+  {cat:"TB Drugs",q:"RIPE is the mnemonic for 1st-line TB drugs. What does each letter stand for?",opts:["Rifampin, INH, Pyrimethamine, Ethambutol","Rifampin, Isoniazid, Pyrazinamide, Ethambutol","Rifabutin, INH, Pefloxacin, Erythromycin","Rifampin, Isoniazid, Prednisone, Ethambutol"],ans:1,exp:"RIPE = Rifampin, Isoniazid (INH), Pyrazinamide, Ethambutol — the standard 4-drug initial intensive phase (2 months), followed by continuation phase (4–7 months)."},
+  {cat:"TB Drugs",q:"Isoniazid (INH) commonly causes peripheral neuropathy. Prophylaxis and treatment is:",opts:["Vitamin B12 (cyanocobalamin)","Vitamin B6 (pyridoxine)","Vitamin C (ascorbic acid)","Folic acid"],ans:1,exp:"INH-induced peripheral neuropathy is prevented and treated with Vitamin B6 (pyridoxine) supplementation. INH interferes with pyridoxine metabolism, causing peripheral neuritis (paresthesia, tingling, burning)."},
+  {cat:"TB Drugs",q:"Rifampin causes which harmless but notable adverse effect?",opts:["Peripheral neuropathy","Red-orange discoloration of urine, tears, skin, and contact lenses","Optic neuropathy","Hyperuricemia and gout flares"],ans:1,exp:"Rifampin causes harmless red-orange discoloration of urine, feces, saliva, tears, sweat, and contact lenses. Patients should be warned — contact lenses can be permanently stained."},
+  {cat:"TB Drugs",q:"Rifampin is a potent inducer of CYP450. Which drug interaction is most clinically important?",opts:["Rifampin + metformin","Rifampin + warfarin (reduces warfarin effect)","Rifampin + loop diuretics","Rifampin + ACE inhibitors"],ans:1,exp:"Rifampin's CYP450 induction significantly reduces levels of warfarin, oral contraceptives, glucocorticoids, azoles, digoxin, HIV drugs, and macrolides. This is a major drug interaction requiring dose adjustments."},
+  {cat:"TB Drugs",q:"Ethambutol inhibits arabinosyl transferase III. Its dose-dependent adverse effect is:",opts:["Hyperuricemia and gout","Hepatotoxicity and liver failure","Optic neuropathy — red-green color blindness, ↓ visual acuity","Peripheral neuropathy"],ans:2,exp:"Ethambutol causes optic neuropathy/neuritis in ~1% of patients — presenting as red-green color blindness and decreased visual acuity. Patients should have baseline and periodic eye exams."},
+  {cat:"TB Drugs",q:"MDR-TB is defined as resistance to at least:",opts:["Rifampin only","Isoniazid only","BOTH Isoniazid AND Rifampin","Rifampin plus a fluoroquinolone"],ans:2,exp:"MDR-TB = resistant to at LEAST Isoniazid (INH) AND Rifampin (RIF). XDR-TB adds resistance to at least one fluoroquinolone PLUS at least one injectable 2nd-line drug."},
+  {cat:"TB Drugs",q:"Bedaquiline is considered standard of care for MDR/XDR-TB. It works by:",opts:["Inhibiting mycolic acid synthesis","Generating reactive nitrogen species","Inhibiting mycobacterial ATP synthase","Inhibiting arabinosyl transferase"],ans:2,exp:"Bedaquiline inhibits mycobacterial ATP synthase, disrupting energy production. Key ADRs: nausea, diarrhea, arthralgia, QTc prolongation, hepatotoxicity."},
+  {cat:"TB Drugs",q:"Pyrazinamide works best in what pH environment and causes which serious ADR?",opts:["Alkaline pH; hepatotoxicity","Acidic pH; hyperuricemia/gout and hepatotoxicity","Neutral pH; peripheral neuropathy","Acidic pH; optic neuritis"],ans:1,exp:"Pyrazinamide disrupts mycobacterial membrane energetics and works best in acidic pH. Serious ADRs: hyperuricemia (may trigger gout flares) and hepatotoxicity. NOT given in pregnancy (lack of safety data)."},
+  {cat:"TB Drugs",q:"INH is a potent inhibitor of which CYP enzymes?",opts:["CYP1A2 and CYP2D6","CYP2C19 and CYP3A","CYP3A4 and CYP2C9","CYP2D6 and CYP3A4"],ans:1,exp:"Isoniazid (INH) is a potent inhibitor of CYP2C19 and CYP3A (CYP3A4), which can raise levels of phenytoin, carbamazepine, warfarin, and other drugs metabolized by these enzymes."},
+];
+
+// ─────────────────────────────────────────────
+// TEST STRUCTURE — 5 TESTS of 12 Qs each
+// ─────────────────────────────────────────────
+const TEST_THEMES = [
+  { name: "Test 1", subtitle: "Anticoagulants & Antiplatelets", cats: ["Anticoagulants","Antiplatelets","Thrombolytics"] },
+  { name: "Test 2", subtitle: "Heart Failure — Drugs & Mechanisms", cats: ["Heart Failure"] },
+  { name: "Test 3", subtitle: "Angina, ACS & Coronary Syndromes", cats: ["Angina / ACS","Heart Failure"] },
+  { name: "Test 4", subtitle: "Pulmonary: Asthma & COPD Drugs", cats: ["Pulmonary/Asthma"] },
+  { name: "Test 5", subtitle: "Antibiotics & TB Drugs", cats: ["Antibiotics","TB Drugs"] },
+];
+const TEST_SIZE = 12;
+
+// ─────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────
+let state = {
+  screen: 'home',  // home | quiz | score
+  testIdx: null,
+  questions: [],
+  current: 0,
+  answered: false,
+  score: 0,
+  wrongQs: [],
+  scores: JSON.parse(localStorage.getItem('pharmScores') || '{}'),
+};
+
+function saveScores() {
+  localStorage.setItem('pharmScores', JSON.stringify(state.scores));
+}
+
+// ─────────────────────────────────────────────
+// UTILITIES
+// ─────────────────────────────────────────────
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+function pickQs(cats) {
+  const pool = shuffle(QB.filter(q => cats.includes(q.cat)));
+  // ensure variety — try to spread across cats
+  const perCat = {};
+  pool.forEach(q => { if(!perCat[q.cat]) perCat[q.cat] = []; perCat[q.cat].push(q); });
+  const result = [];
+  const keys = shuffle(Object.keys(perCat));
+  let i = 0;
+  while(result.length < TEST_SIZE && i < 100) {
+    const k = keys[i % keys.length];
+    if(perCat[k] && perCat[k].length > 0) result.push(perCat[k].shift());
+    if(result.length < TEST_SIZE) { i++; }
+    else break;
+  }
+  // fill any remaining
+  const leftover = pool.filter(q => !result.includes(q));
+  while(result.length < TEST_SIZE && leftover.length > 0) result.push(leftover.shift());
+  return shuffle(result.slice(0, TEST_SIZE));
+}
+
+function letters(i) { return ['A','B','C','D'][i]; }
+
+// ─────────────────────────────────────────────
+// RENDER
+// ─────────────────────────────────────────────
+const app = document.getElementById('app');
+
+function render() {
+  if(state.screen === 'home') renderHome();
+  else if(state.screen === 'quiz') renderQuiz();
+  else if(state.screen === 'score') renderScore();
+}
+
+function renderHome() {
+  const cards = TEST_THEMES.map((t,i) => {
+    const s = state.scores[i];
+    return `<div class="test-card ${s !== undefined ? 'done':''}" onclick="startTest(${i})">
+      <div class="test-num">TEST ${i+1} OF 5</div>
+      <div class="test-name">${t.name}</div>
+      <div class="test-meta">${t.subtitle}</div>
+      <div class="test-meta" style="margin-top:4px;color:var(--text3)">${TEST_SIZE} questions · randomized</div>
+      ${s !== undefined ? `<div class="test-score-badge">${s}% last score</div>` : ''}
+    </div>`;
+  }).join('');
+
+  app.innerHTML = `
+    <div class="home-title">Pharmacology<br>Practice Tests</div>
+    <p class="home-sub">B4 Exam 2 · ${QB.length} questions total · 5 tests · ${TEST_SIZE} questions each · questions randomize on every attempt</p>
+    <div class="test-grid">${cards}</div>
+    <hr class="divider">
+    <p style="font-size:0.82rem;color:var(--text3);font-family:'Arial',sans-serif;line-height:1.6;">
+      Covers: Anticoagulants, Antiplatelets, Thrombolytics, Heart Failure, Angina/ACS, Asthma/COPD, Antibiotics, TB Drugs.<br>
+      Each test draws randomized questions from its topic pool — retake any test to get a fresh set.
+    </p>`;
+}
+
+function renderQuiz() {
+  const q = state.questions[state.current];
+  const total = state.questions.length;
+  const pct = Math.round((state.current / total) * 100);
+  const shuffled = q._shuffled;
+
+  const optsHtml = shuffled.map((x, si) => {
+    let cls = 'opt';
+    if(state.answered) {
+      if(x.origIdx === q.ans) cls += ' reveal-correct';
+      if(si === q._chosen && x.origIdx !== q.ans) cls += ' wrong';
+    }
+    return `<button class="${cls}" onclick="answer(${si})" ${state.answered ? 'disabled' : ''}>
+      <span class="opt-letter">${letters(si)}</span>
+      <span>${x.text}</span>
+    </button>`;
+  }).join('');
+
+  let feedbackHtml = '';
+  if(state.answered) {
+    const correct = shuffled[q._chosen]?.origIdx === q.ans;
+    const correctText = q.opts[q.ans];
+    feedbackHtml = `<div class="feedback ${correct ? 'correct-fb' : 'wrong-fb'}" style="display:block">
+      <strong>${correct ? '✓ Correct' : '✗ Incorrect — correct answer: ' + correctText}</strong>
+      ${q.exp}
+    </div>`;
+  }
+
+  app.innerHTML = `
+    <div class="quiz-header">
+      <div>
+        <div class="quiz-title">${TEST_THEMES[state.testIdx].name} — ${TEST_THEMES[state.testIdx].subtitle}</div>
+      </div>
+      <div class="quiz-counter">${state.current + 1} / ${total}</div>
+    </div>
+    <div class="progress-track"><div class="progress-bar" style="width:${pct}%"></div></div>
+    <div class="q-card">
+      <div class="q-category">${q.cat}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">${optsHtml}</div>
+      ${feedbackHtml}
+    </div>
+    <div class="nav-row">
+      <button class="btn-ghost btn" onclick="goHome()">← Exit</button>
+      ${state.answered ? `<button class="btn btn-primary" onclick="nextQuestion()">${state.current + 1 < total ? 'Next question →' : 'See results →'}</button>` : ''}
+    </div>`;
+}
+
+function renderScore() {
+  const total = state.questions.length;
+  const pct = Math.round((state.score / total) * 100);
+  const pass = pct >= 70;
+  let msg = pct >= 90 ? 'Outstanding work!' : pct >= 80 ? 'Great job!' : pct >= 70 ? 'Passing — review the misses.' : pct >= 50 ? 'Keep reviewing.' : 'More practice needed.';
+
+  const missedHtml = state.wrongQs.length > 0 ? `
+    <div class="missed-section">
+      <div class="missed-title">Questions missed (${state.wrongQs.length})</div>
+      ${state.wrongQs.map(q => `
+        <div class="missed-item">
+          <div class="q-category" style="font-family:'Arial',sans-serif;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);font-weight:bold;margin-bottom:4px;">${q.cat}</div>
+          <div class="missed-q">${q.q}</div>
+          <div class="missed-ans">✓ ${q.opts[q.ans]}</div>
+          <div class="missed-exp">${q.exp}</div>
+        </div>`).join('')}
+    </div>` : `<p style="text-align:center;font-family:'Arial',sans-serif;color:var(--teal);font-size:0.95rem;margin:1rem 0;">Perfect score — no questions missed! 🎉</p>`;
+
+  app.innerHTML = `
+    <div class="score-wrap">
+      <div class="score-pct ${pass ? 'pass' : 'fail'}">${pct}%</div>
+      <div class="score-msg">${msg} &nbsp;·&nbsp; ${state.score} of ${total} correct</div>
+      <div class="score-stats">
+        <div class="stat"><div class="stat-n" style="color:var(--teal)">${state.score}</div><div class="stat-l">Correct</div></div>
+        <div class="stat"><div class="stat-n" style="color:var(--red)">${total - state.score}</div><div class="stat-l">Missed</div></div>
+        <div class="stat"><div class="stat-n">${total}</div><div class="stat-l">Total</div></div>
+      </div>
+      <div class="score-actions">
+        <button class="btn btn-primary" onclick="retakeTest()">Retake test (new questions) ↺</button>
+        <button class="btn" onclick="goHome()">← All tests</button>
+      </div>
+    </div>
+    ${missedHtml}
+    <div style="height:2rem"></div>`;
+}
+
+// ─────────────────────────────────────────────
+// ACTIONS
+// ─────────────────────────────────────────────
+function startTest(idx) {
+  state.testIdx = idx;
+  state.questions = pickQs(TEST_THEMES[idx].cats).map(q => {
+    const shuffled = shuffle(q.opts.map((text, origIdx) => ({ text, origIdx })));
+    return { ...q, _shuffled: shuffled, _chosen: null };
+  });
+  state.current = 0;
+  state.score = 0;
+  state.wrongQs = [];
+  state.answered = false;
+  state.screen = 'quiz';
+  render();
+}
+
+function answer(si) {
+  if(state.answered) return;
+  state.answered = true;
+  const q = state.questions[state.current];
+  q._chosen = si;
+  const correct = q._shuffled[si].origIdx === q.ans;
+  if(correct) { state.score++; } else { state.wrongQs.push(q); }
+  render();
+}
+
+function nextQuestion() {
+  state.current++;
+  state.answered = false;
+  if(state.current >= state.questions.length) {
+    const pct = Math.round((state.score / state.questions.length) * 100);
+    state.scores[state.testIdx] = pct;
+    saveScores();
+    state.screen = 'score';
+  }
+  render();
+}
+
+function goHome() {
+  state.screen = 'home';
+  render();
+}
+
+function retakeTest() {
+  startTest(state.testIdx);
+}
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
